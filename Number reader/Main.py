@@ -9,12 +9,12 @@ warnings.filterwarnings("ignore")
 digits = load_digits()   
 pictures, labels = digits.images, digits.target
 print(f"Loaded {len(pictures)} handwritten digits")
-print("\nPART 1: Digit 0")
-print("\nPART 2: Ready")
+print(" Digit 0")
+print(" Ready")
 
-print("\nPART 3: Train and test")
+print(" Train and test")
 
-print("\nPART 4: More data")
+print(" More data")
 for amount in (20, 100, 1437):
     
     pass
