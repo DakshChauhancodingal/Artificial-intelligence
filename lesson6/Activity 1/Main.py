@@ -3,9 +3,9 @@ import pandas as pd
 from textblob import TextBlob
 
 try:
-    df=pd.read_clipboard("imdb_top_100.csv")
-except FileExistsError:
-    print("Error:'imdb_top_100.csv' not found.")
+    df=pd.read_csv("imdb_top_1000.csv")
+except FileNotFoundError:
+    print("Error:'imdb_top_1000.csv' not found.")
     exit()
 genres=sorted({
     genre.strip()
@@ -28,7 +28,7 @@ def recommend(genre=None,mood=None,rating=None,n=5):
     if genre:
         data=data[data["Genre"].str.contains(genre,case=False,na=False)]
     if rating is not None:
-        data=data[data["Imdb_Ratings"] >= rating]
+        data=data[data["IMDB_Rating"] >= rating]
     if data.empty:
         return "No suitable movie recommendation found."
     recommendation=[]
@@ -44,10 +44,10 @@ def recommend(genre=None,mood=None,rating=None,n=5):
             recommendation.append((row["Series_Title"],polarity))
         if len(recommendation) == n:
             break
-        if recommendation:
-            return recommendation
-        else:
-            return "No suitable movie found"
+    if recommendation:
+        return recommendation
+    else:
+        return "No suitable movie found"
 def show(recommendation):
     print("\nMovie recommendations:\n")
     for i,(title,polarity) in enumerate(recommendation,start=1):
